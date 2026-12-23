@@ -1,0 +1,33 @@
+# Rust
+/target/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+*.egg-info/
+
+# Built native extension (maturin develop writes it next to the Python sources)
+python/code_intelligence/*.pyd
+python/code_intelligence/*.so
+
+# Environment files (may hold secrets); a template without values can be committed
+.env
+.env.*
+!.env.example
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

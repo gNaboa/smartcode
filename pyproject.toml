@@ -1,0 +1,50 @@
+[project]
+name = "code-intelligence"
+version = "0.1.0"
+description = "AI Code Intelligence Engine: code knowledge graphs and context for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+code-intelligence = "code_intelligence.cli:main"
+
+[dependency-groups]
+dev = [
+    "maturin>=1.17,<2",
+    "pytest>=9.2",
+    "ruff>=0.17",
+]
+
+# Maturin builds the Rust extension and packages it with the Python sources.
+[build-system]
+requires = ["maturin>=1.17,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+manifest-path = "crates/bindings/Cargo.toml"
+python-source = "python"
+module-name = "code_intelligence._native"
+features = ["pyo3/extension-module"]
+
+[tool.uv]
+# Rebuild the native extension when Rust sources change, not only Python ones.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "crates/**/Cargo.toml" },
+    { file = "crates/**/*.rs" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["python", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]

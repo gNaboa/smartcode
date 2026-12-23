@@ -1,0 +1,24 @@
+[package]
+name = "bindings"
+description = "PyO3 bindings that expose the Rust core to Python as `code_intelligence._native`."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+# The library name must match the last part of the Python module name
+# (`code_intelligence._native`), because Python looks up `PyInit__native`.
+name = "_native"
+# `cdylib` produces the shared library Python loads (.pyd on Windows, .so elsewhere).
+crate-type = ["cdylib"]
+# This crate is tested from Python (tests/test_bindings.py), across the real boundary.
+test = false
+doctest = false
+
+[dependencies]
+pyo3.workspace = true
+
+[lints]
+workspace = true
